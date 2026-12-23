@@ -60,10 +60,6 @@ h1 { padding: 0 16px; line-height: 1.2; }
 .name-jp { display: block; font-size: clamp(24px, 8vw, 60px); font-weight: 900; white-space: nowrap; }
 .name-en { display: block; margin-top: 2px; color: var(--melon); font-size: clamp(15px, 4.2vw, 24px); font-weight: 700; }
 
-.concept, .intro { max-width: 46em; margin-inline: auto; padding: 0 16px; text-wrap: balance; }
-.concept { margin-top: 10px; font-size: clamp(13px, 4vw, 20px); font-weight: 700; line-height: 1.5; }
-.intro { margin-top: 4px; color: var(--ink-soft); font-size: clamp(13px, 3.4vw, 16px); line-height: 1.5; }
-
 .hero-img { width: min(100%, 1200px, max(320px, (100svh - 310px) * 2)); margin: 0 auto; filter: brightness(1.02); /* 画像の背景をページの白になじませる */ }
 
 .mood { padding: 4px 16px 0; font-size: 14px; line-height: 1.5; }

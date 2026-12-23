@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!-- style.css を直したら ?v= の数字を1つ増やす（古い見た目がブラウザに残るのを防ぐ） -->
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 
 <!-- Google Analytics (GA4) -->
 <script>
@@ -42,8 +42,6 @@
   </div>
 
   <h1><span class="name-jp" lang="ja">覆面フルーツカンパニー</span> <span class="name-en" lang="en">Masked Fruit Company</span></h1>
-  <p class="concept" data-t="concept"></p>
-  <p class="intro" data-t="intro"></p>
 
   <img class="hero-img" id="hero-img" src="assets/header-normal.webp" width="2048" height="1024" alt="覆面フルーツカンパニーの社員8人の集合写真" fetchpriority="high">
 
@@ -63,6 +61,7 @@
 
   <section class="band" aria-labelledby="h-services">
     <h2 id="h-services" data-t="services"></h2>
+    <p class="lead" data-t="servicesText"></p>
     <ul class="shelf shelf-services" id="service-shelf"></ul>
 
     <div class="extras">
@@ -83,7 +82,7 @@
 
   <section aria-labelledby="h-videos">
     <h2 id="h-videos" data-t="videos"></h2>
-    <p class="lead" data-t="youtubeText"></p>
+    <p class="lead" data-t="videosText"></p>
     <ul class="shelf shelf-videos" id="video-shelf"></ul>
     <p><a class="button" href="https://youtube.com/channel/UCeNYCK5qv6ys0wUkrfXJ7Ng" data-t="channel"></a></p>
   </section>
@@ -105,15 +104,6 @@
    1. 日英の文面（主要テキストはすべてここ。jp / en のペアで書く）
    ===================================================================== */
 const TEXT = {
-  concept: {
-    jp: '100均の伝統あそび×スマホ！親子で遊べる無料ブラウザゲームと着ぐるみプロレス動画',
-    en: '100-yen-shop classics meet the smartphone! Free browser games for families & mascot wrestling videos'
-  },
-  intro: {
-    jp: '着ぐるみ社員がプロレスとダンスでがんばる、親子向けエンターテイメントの会社です。',
-    en: 'A family entertainment company where costumed fruit employees wrestle and dance through the workday.'
-  },
-
   team:     { jp: '社員紹介', en: 'Our Team' },
   teamHint: { jp: '社員証をタップすると、裏返ります。', en: 'Tap an ID card to flip it and read the profile.' },
   services: { jp: 'サービス', en: 'Games & Stories' },
@@ -127,7 +117,8 @@ const TEXT = {
   lineName:      { jp: 'LINEスタンプ', en: 'LINE Stickers' },
   lineStatus:    { jp: '審査中', en: 'In Review' },
 
-  youtubeText: { jp: '着ぐるみ社員のプロレスとダンスをどうぞ。', en: 'Watch our costumed employees wrestle and dance.' },
+  servicesText: { jp: '100均の伝統あそび×スマホ！親子で遊べる無料ブラウザゲーム', en: '100-yen-shop classics × smartphone! Free browser games for families' },
+  videosText:   { jp: '着ぐるみ社員の仕事、プロレスやダンス、サービスの紹介', en: 'Our mascot staff at work — wrestling, dancing, and service introductions' },
   channel:     { jp: 'YouTubeチャンネルを見る', en: 'Visit our YouTube channel' },
   noteText:    { jp: '開発の話や舞台裏を、noteに書いています。', en: 'Development stories and behind-the-scenes notes (in Japanese).' },
   noteLink:    { jp: 'noteを読む', en: 'Read on note' }
@@ -248,7 +239,11 @@ const SERVICE_MOODS = {
 /* mood.json が読めないときの表示 */
 const MOOD_DEFAULT = {
   label: { jp: 'きょうの会社の調子', en: "Today's mood" },
-  text:  { jp: 'いい感じっす。', en: 'Looking good.' }
+  texts: {
+    ikeike: { jp: '超いい感じっす。', en: 'Looking super good.' },
+    normal: { jp: 'いい感じっす。', en: 'Looking good.' },
+    sleep:  { jp: '不調っす。', en: 'Not feeling great.' }
+  }
 };
 
 /* =====================================================================
@@ -300,13 +295,15 @@ function pick(table, state, fallback) {
 
 function showMood() {
   const overall = mood.overall || {};
-  const company = pick(COMPANY_MOODS, overall.state, 'normal');
+  const state = Object.keys(COMPANY_MOODS).includes(overall.state) ? overall.state : 'normal';
+  const company = COMPANY_MOODS[state];
+  const texts = (mood.texts || {})[state] || {};   // 一言は mood.json の texts から、状態に合うものを選ぶ
   const hero = $('hero-img');
   if (hero.getAttribute('src') !== company.img) hero.src = company.img;
   hero.alt = company.alt[lang];
   $('mood-label').textContent = mood['label_' + lang] || MOOD_DEFAULT.label[lang];
   $('mood-state').textContent = company.name[lang];
-  $('mood-text').textContent = overall['text_' + lang] || MOOD_DEFAULT.text[lang];
+  $('mood-text').textContent = texts[lang] || MOOD_DEFAULT.texts[state][lang];
 
   document.querySelectorAll('[data-service]').forEach(icon => {
     const service = (mood.services || {})[icon.dataset.service] || {};

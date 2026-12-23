@@ -1,1 +1,16 @@
-{"label_en":"Today's mood","label_jp":"きょうの会社の調子","overall":{"state":"normal","text_en":"Looking good.","text_jp":"いい感じっす。"},"services":{"chinchiro":{"state":"good"},"mori":{"state":"good"},"qq":{"state":"good"}},"updated":"2026-12-23"}
+{
+  "overall": { "state": "normal" },
+  "texts": {
+    "ikeike": { "jp": "超いい感じっす。", "en": "Looking super good." },
+    "normal": { "jp": "いい感じっす。", "en": "Looking good." },
+    "sleep": { "jp": "不調っす。", "en": "Not feeling great." }
+  },
+  "services": {
+    "qq": { "state": "good" },
+    "chinchiro": { "state": "good" },
+    "mori": { "state": "good" }
+  },
+  "label_jp": "きょうの会社の調子",
+  "label_en": "Today's mood",
+  "updated": "2026-12-24"
+}
