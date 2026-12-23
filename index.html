@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!-- style.css を直したら ?v= の数字を1つ増やす（古い見た目がブラウザに残るのを防ぐ） -->
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 
 <!-- Google Analytics (GA4) -->
 <script>
@@ -42,6 +42,7 @@
   </div>
 
   <h1><span class="name-jp" lang="ja">覆面フルーツカンパニー</span> <span class="name-en" lang="en">Masked Fruit Company</span></h1>
+  <p class="intro" data-t="intro"></p>
 
   <img class="hero-img" id="hero-img" src="assets/header-normal.webp" width="2048" height="1024" alt="覆面フルーツカンパニーの社員8人の集合写真" fetchpriority="high">
 
@@ -66,7 +67,10 @@
 
     <div class="extras">
       <article class="teaser">
-        <img src="assets/chirotaro-teaser.png" width="1600" height="900" loading="lazy" alt="" data-t-alt="chirotaroAlt">
+        <div class="teaser-img">
+          <img src="assets/chirotaro-teaser.png" width="1600" height="900" loading="lazy" alt="" data-t-alt="chirotaroAlt">
+          <span class="type" data-t="chirotaroType"></span>
+        </div>
         <div class="teaser-body">
           <p class="tag" data-t="soon"></p>
           <h3 data-t="chirotaroName"></h3>
@@ -104,6 +108,11 @@
    1. 日英の文面（主要テキストはすべてここ。jp / en のペアで書く）
    ===================================================================== */
 const TEXT = {
+  intro: {
+    jp: '着ぐるみ社員がプロレスでがんばる親子むけエンターテイメントの会社です',
+    en: 'A family entertainment company where costumed fruit employees wrestle through the workday.'
+  },
+
   team:     { jp: '社員紹介', en: 'Our Team' },
   teamHint: { jp: '社員証をタップすると、裏返ります。', en: 'Tap an ID card to flip it and read the profile.' },
   services: { jp: 'サービス', en: 'Games & Stories' },
@@ -112,6 +121,7 @@ const TEXT = {
 
   soon:          { jp: '近日公開', en: 'Coming soon' },
   chirotaroName: { jp: 'チロ太郎', en: 'Chirotaro' },
+  chirotaroType: { jp: '4人で共闘', en: '4-player co-op' },
   chirotaroText: { jp: 'サイコロの共闘バトル。\n2027年1月1日公開予定', en: 'A co-op dice battle.\nComing January 1, 2027.' },
   chirotaroAlt:  { jp: '洞窟で赤鬼に立ち向かうチロ太郎と仲間たち', en: 'Chirotaro and friends facing a red ogre in a cave' },
   lineName:      { jp: 'LINEスタンプ', en: 'LINE Stickers' },
@@ -134,7 +144,7 @@ const TEAM = [
              en: 'The quiet president with a big heart. Never gets angry, and always watches over the team. Half-closed eyes and a fine mustache are his trademarks.' } },
   { img: 'assets/staff/staff-melon.jpg', color: '#c3e59a',
     name:  { jp: 'メロンマスク課長', en: 'Melon Mask' },
-    role:  { jp: '課長', en: 'Manager' },
+    role:  { jp: '営業部 課長', en: 'Sales Manager' },
     quote: { jp: '「まかせてほしいっす！」', en: '“Leave it to me!”' },
     back:  { jp: '社長相手にも強気な中間管理職。裸にネクタイがトレードマーク。サイコロ投げとフライングボディアタックが得意。',
              en: 'A middle manager who stands his ground — even with the president. His bare-chest-and-tie look is his trademark. Great at throwing dice and flying body attacks.' } },
@@ -146,10 +156,10 @@ const TEAM = [
              en: "The PR department's Madonna, and the face of the company. Her signature move is the backdrop." } },
   { img: 'assets/staff/staff-banana.jpg', color: '#fff07d',
     name:  { jp: 'バナナマスク', en: 'Banana Mask' },
-    role:  { jp: '広報部', en: 'PR' },
+    role:  { jp: 'マーケティング部 課長', en: 'Marketing Manager' },
     quote: { jp: '「そんなバナな！」', en: "“That's bananas!”" },
-    back:  { jp: '広報部。メロンと同期入社。お調子者で親父ギャグが多い。細身で長身。',
-             en: 'PR department, joined the same year as Melon. The cheerful one, full of dad jokes. Tall and slim.' } },
+    back:  { jp: 'マーケティング部。メロンと同期入社。お調子者で親父ギャグが多い。細身で長身。',
+             en: 'Marketing department, joined the same year as Melon. The cheerful one, full of dad jokes. Tall and slim.' } },
   { img: 'assets/staff/staff-ichigo.jpg', color: '#ffb3a9',
     name:  { jp: 'イチゴガール', en: 'Strawberry Girl' },
     role:  { jp: '経理部', en: 'Accounting' },
@@ -179,15 +189,18 @@ const TEAM = [
 /* =====================================================================
    2. サービスの棚（追加・差し替えはここ）
       key は mood.json の services のキーと合わせる
+      type はゲームのタイプのマーク（書かなければ付かない。チロ太郎の分は TEXT の chirotaroType）
       新しく公開したサービスは new を true にすると「NEW」バッジが付く
    ===================================================================== */
 const SERVICES = [
   { key: 'qq', new: false,
+    type: { jp: '1人用', en: '1 player' },
     url: 'https://goisnoun.github.io/quick-quest/',
     img: 'assets/services/thumb-qq.jpg',
     name: { jp: 'クイッククエスト', en: 'Quick Quest' },
     line: { jp: '1分で楽しむ王道RPGゲーム', en: 'A classic RPG adventure you can finish in one minute.' } },
   { key: 'chinchiro', new: false,
+    type: { jp: '2人で対戦', en: '2-player battle' },
     url: 'https://goisnoun.github.io/dice-battle-v2/',
     img: 'assets/services/thumb-chinchiro.jpg',
     name: { jp: 'チンチロモンスター', en: 'Chinchiro Monster' },
@@ -383,6 +396,7 @@ SERVICES.forEach(s => {
   icon.dataset.service = s.key;
   badge.append(icon);
   thumb.append(makeImg(s.img, 600, 800, { jp: s.name.jp + 'のサムネイル画像', en: s.name.en + ' thumbnail' }), badge);
+  if (s.type) thumb.append(make('span', 'type', s.type));
   if (s.new) thumb.append(newBadge());
   addLink($('service-shelf'), s.url, thumb, make('strong', 'card-name', s.name), make('span', 'card-line', s.line));
   addLink($('footer-links'), s.url, make('span', '', s.name));

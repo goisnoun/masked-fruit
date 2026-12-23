@@ -60,6 +60,8 @@ h1 { padding: 0 16px; line-height: 1.2; }
 .name-jp { display: block; font-size: clamp(24px, 8vw, 60px); font-weight: 900; white-space: nowrap; }
 .name-en { display: block; margin-top: 2px; color: var(--melon); font-size: clamp(15px, 4.2vw, 24px); font-weight: 700; }
 
+.intro { max-width: 46em; margin: 8px auto 0; padding: 0 16px; font-size: clamp(13px, 3.8vw, 18px); line-height: 1.5; text-wrap: balance; }
+
 .hero-img { width: min(100%, 1200px, max(320px, (100svh - 310px) * 2)); margin: 0 auto; filter: brightness(1.02); /* 画像の背景をページの白になじませる */ }
 
 .mood { padding: 4px 16px 0; font-size: 14px; line-height: 1.5; }
@@ -146,6 +148,21 @@ h3 { line-height: 1.35; }
   line-height: 1.4;
 }
 
+/* ゲームのタイプ（1人用・2人で対戦など） */
+.type {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 2px 11px 3px;
+  border-radius: 0 10px 0 11px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.teaser .type { border-bottom-left-radius: 0; }
+
 /* ---------- 社員証カード（タップで裏返る） ---------- */
 .shelf-team { margin-block: -24px -8px; padding-block: 32px; }   /* 回転中に手前へふくらむ分の余白 */
 .shelf-team li { display: grid; width: min(66vw, 250px); }
@@ -216,6 +233,7 @@ h3 { line-height: 1.35; }
 .extras { display: grid; gap: 16px; margin-top: 20px; }
 .teaser { overflow: hidden; border-radius: 12px; background: #2a1c14; color: #fff; }
 .teaser img { width: 100%; }
+.teaser-img { position: relative; }
 .teaser-body { padding: 16px 18px 20px; }
 .teaser-body p { white-space: pre-line; }
 .teaser h3 { margin-top: 8px; font-size: 24px; font-weight: 900; }
