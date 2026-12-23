@@ -61,7 +61,7 @@ h1 { padding: 0 16px; line-height: 1.2; }
 .name-en { display: block; margin-top: 2px; color: var(--melon); font-size: clamp(15px, 4.2vw, 24px); font-weight: 700; }
 
 .concept, .intro { max-width: 46em; margin-inline: auto; padding: 0 16px; text-wrap: balance; }
-.concept { margin-top: 10px; font-size: clamp(15px, 4vw, 20px); font-weight: 700; line-height: 1.5; }
+.concept { margin-top: 10px; font-size: clamp(13px, 4vw, 20px); font-weight: 700; line-height: 1.5; }
 .intro { margin-top: 4px; color: var(--ink-soft); font-size: clamp(13px, 3.4vw, 16px); line-height: 1.5; }
 
 .hero-img { width: min(100%, 1200px, max(320px, (100svh - 310px) * 2)); margin: 0 auto; filter: brightness(1.02); /* 画像の背景をページの白になじませる */ }
@@ -99,13 +99,7 @@ h3 { line-height: 1.35; }
   font-weight: 700;
 }
 
-/* ---------- 社員紹介 ---------- */
-.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.team li { padding: 14px; border-radius: 10px; }
-.team h3 { font-size: clamp(14px, 4vw, 16px); font-weight: 800; }
-.team p { margin-top: 4px; font-size: 14px; line-height: 1.55; }
-
-/* ---------- 横スクロールの棚（サービス・動画で共通） ---------- */
+/* ---------- 横スクロールの棚（社員紹介・サービス・動画で共通） ---------- */
 .shelf {
   display: flex;
   gap: 16px;
@@ -143,6 +137,76 @@ h3 { line-height: 1.35; }
 .card-name { display: block; margin-top: 10px; font-weight: 800; line-height: 1.4; }
 .card-line { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
 
+.new {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #d3202f;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* ---------- 社員証カード（タップで裏返る） ---------- */
+.shelf-team { padding-block: 8px 24px; }
+.shelf-team li { display: grid; width: min(66vw, 250px); perspective: 1000px; }
+.id-card {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  transition: transform .5s ease;
+}
+.id-card.flipped { transform: rotateY(180deg); }
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid rgb(35 48 28 / .16);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(35 48 28 / .14);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.front { transform: rotateY(0deg); }
+.back { transform: rotateY(180deg); }
+.id-strip { padding: 8px 8px 9px; background: var(--dept); font-size: 12px; font-weight: 700; line-height: 1.4; }
+.id-strip::before {   /* ストラップを通す穴 */
+  content: "";
+  display: block;
+  width: 44px;
+  height: 8px;
+  margin: 0 auto 6px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgb(35 48 28 / .35);
+}
+.face img { width: 100%; }
+.id-text { display: flex; flex: 1; flex-direction: column; padding: 14px 14px 18px; }
+.id-role { color: var(--ink-soft); font-size: 13px; line-height: 1.4; }
+.id-name { font-size: 19px; font-weight: 900; line-height: 1.35; }
+.id-quote { margin-top: 8px; font-size: 14px; line-height: 1.5; text-wrap: balance; }
+.id-profile { margin-top: 12px; font-size: 15px; line-height: 1.75; text-align: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .id-card { transition: none; }
+}
+
 /* ---------- 予告カード・LINEスタンプ ---------- */
 .extras { display: grid; gap: 16px; margin-top: 20px; }
 .teaser { overflow: hidden; border-radius: 12px; background: #2a1c14; color: #fff; }
@@ -159,8 +223,6 @@ footer a { display: inline-block; padding: 8px 0; }
 footer :focus-visible { outline-color: #fff; }
 
 @media (min-width: 760px) {
-  .team { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .team li { padding: 18px; }
   .teaser { display: grid; grid-template-columns: 3fr 2fr; align-items: center; }
   .teaser-body { padding: 24px 32px; }
   .line-stamp { justify-self: start; }

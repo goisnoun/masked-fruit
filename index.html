@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>覆面フルーツカンパニー | Masked Fruit Company</title>
-<meta name="description" content="100円ショップで買える日本の伝統的な遊びを、親子でスマホといっしょに楽しむ。着ぐるみ社員がプロレスとダンスでがんばる、親子向けエンターテイメントの会社です。">
+<meta name="description" content="100均の伝統あそび×スマホ！親子で遊べる無料ブラウザゲームと着ぐるみプロレス動画をお届けする、覆面フルーツカンパニーの公式サイトです。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="覆面フルーツカンパニー | Masked Fruit Company">
-<meta property="og:description" content="100円ショップで買える日本の伝統的な遊びを、親子でスマホといっしょに楽しむ。">
+<meta property="og:description" content="100均の伝統あそび×スマホ！親子で遊べる無料ブラウザゲームと着ぐるみプロレス動画をお届けする、覆面フルーツカンパニーの公式サイトです。">
 <meta property="og:url" content="https://goisnoun.github.io/masked-fruit/">
 <meta property="og:image" content="https://goisnoun.github.io/masked-fruit/assets/header-normal.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -44,7 +44,7 @@
   <p class="concept" data-t="concept"></p>
   <p class="intro" data-t="intro"></p>
 
-  <img class="hero-img" id="hero-img" src="assets/header-normal.webp" width="2048" height="1024" alt="" fetchpriority="high">
+  <img class="hero-img" id="hero-img" src="assets/header-normal.webp" width="2048" height="1024" alt="覆面フルーツカンパニーの社員8人の集合写真" fetchpriority="high">
 
   <p class="mood">
     <span class="mood-label" id="mood-label"></span>
@@ -56,7 +56,8 @@
 <main>
   <section aria-labelledby="h-team">
     <h2 id="h-team" data-t="team"></h2>
-    <ul class="team" id="team"></ul>
+    <p class="lead" data-t="teamHint"></p>
+    <ul class="shelf shelf-team" id="team"></ul>
   </section>
 
   <section class="band" aria-labelledby="h-services">
@@ -104,8 +105,8 @@
    ===================================================================== */
 const TEXT = {
   concept: {
-    jp: '100円ショップで買える日本の伝統的な遊びを、親子でスマホといっしょに楽しむ。',
-    en: 'Traditional Japanese games from the 100-yen shop, brought to life with a smartphone — fun for parents and kids, together.'
+    jp: '100均の伝統あそび×スマホ！親子で遊べる無料ブラウザゲームと着ぐるみプロレス動画',
+    en: '100-yen-shop classics meet the smartphone! Free browser games for families & mascot wrestling videos'
   },
   intro: {
     jp: '着ぐるみ社員がプロレスとダンスでがんばる、親子向けエンターテイメントの会社です。',
@@ -113,6 +114,7 @@ const TEXT = {
   },
 
   team:     { jp: '社員紹介', en: 'Our Team' },
+  teamHint: { jp: '社員証をタップすると、裏返ります。', en: 'Tap an ID card to flip it and read the profile.' },
   services: { jp: 'サービス', en: 'Games & Stories' },
   videos:   { jp: '動画',     en: 'Videos' },
   news:     { jp: 'お知らせ', en: 'News' },
@@ -130,50 +132,75 @@ const TEXT = {
   noteLink:    { jp: 'noteを読む', en: 'Read on note' }
 };
 
-/* 社員紹介（color はカードの色） */
+/* 社員紹介（部署順。1人分ずつ、表面＝顔写真・名前・役職・一言、裏面＝back。color は社員証の色） */
 const TEAM = [
-  { color: '#ffe07a',
-    name: { jp: 'パインマスク社長', en: 'Pine Mask, the President' },
-    line: { jp: '社長。静かで、器がでかい', en: 'Quiet, with a big heart.' } },
-  { color: '#c3e59a',
-    name: { jp: 'メロンマスク課長', en: 'Melon Mask, the Manager' },
-    line: { jp: '課長。社長相手にも強気な中間管理職', en: 'A middle manager who stands his ground — even with the president.' } },
-  { color: '#ffc4cf',
-    name: { jp: 'ピーチレディ', en: 'Peach Lady (PR)' },
-    line: { jp: '広報部。会社のマドンナ', en: "The company's Madonna." } },
-  { color: '#fff07d',
-    name: { jp: 'バナナマスク', en: 'Banana Mask (PR)' },
-    line: { jp: '広報。お調子者で親父ギャグが多い。メロンと同期', en: 'The cheerful one, full of dad jokes. Joined the same year as Melon.' } },
-  { color: '#ffc58a',
-    name: { jp: 'オレンジマスク', en: 'Orange Mask' },
-    line: { jp: 'メロンの部下。体育会系で天真爛漫', en: 'Athletic, innocent, and says whatever he thinks.' } },
-  { color: '#e9b9d6',
-    name: { jp: 'チェリーマスク', en: 'Cherry Mask' },
-    line: { jp: 'メロンの部下。新卒でまじめなメモ魔（字は汚い）', en: 'A serious new grad who writes everything down — in handwriting no one can read.' } },
-  { color: '#b4dfb0',
-    name: { jp: 'ロールキャベツ男子', en: 'Cabbage Roll Guy (IT)' },
-    line: { jp: 'IT部門。草食系に見えて実は…', en: 'Looks mild-mannered, but…' } },
-  { color: '#ffb3a9',
-    name: { jp: 'イチゴガール', en: 'Strawberry Girl (Accounting)' },
-    line: { jp: '経理。おっちょこちょいだが数字には強い', en: 'A little clumsy, but sharp with numbers.' } }
+  { img: 'assets/staff/staff-pine.jpg', color: '#ffe07a',
+    name:  { jp: 'パインマスク社長', en: 'Pine Mask' },
+    role:  { jp: '代表取締役社長', en: 'President' },
+    quote: { jp: '「ごくろうさん。」', en: '“Well done.”' },
+    back:  { jp: '静かで器がでかい社長。怒らない。社員のがんばりをいつも見守っている。半分閉じた目と立派な口ひげがトレードマーク。',
+             en: 'The quiet president with a big heart. Never gets angry, and always watches over the team. Half-closed eyes and a fine mustache are his trademarks.' } },
+  { img: 'assets/staff/staff-melon.jpg', color: '#c3e59a',
+    name:  { jp: 'メロンマスク課長', en: 'Melon Mask' },
+    role:  { jp: '課長', en: 'Manager' },
+    quote: { jp: '「まかせてほしいっす！」', en: '“Leave it to me!”' },
+    back:  { jp: '社長相手にも強気な中間管理職。裸にネクタイがトレードマーク。サイコロ投げとフライングボディアタックが得意。',
+             en: 'A middle manager who stands his ground — even with the president. His bare-chest-and-tie look is his trademark. Great at throwing dice and flying body attacks.' } },
+  { img: 'assets/staff/staff-peach.jpg', color: '#ffc4cf',
+    name:  { jp: 'ピーチレディ', en: 'Peach Lady' },
+    role:  { jp: '広報部', en: 'PR' },
+    quote: { jp: '「みんな、見ててね❤️」', en: '“Everyone, watch me!”' },
+    back:  { jp: '広報部のマドンナ。会社の顔として表に立つ。得意技はバックドロップ。',
+             en: "The PR department's Madonna, and the face of the company. Her signature move is the backdrop." } },
+  { img: 'assets/staff/staff-banana.jpg', color: '#fff07d',
+    name:  { jp: 'バナナマスク', en: 'Banana Mask' },
+    role:  { jp: '広報部', en: 'PR' },
+    quote: { jp: '「そんなバナな！」', en: "“That's bananas!”" },
+    back:  { jp: '広報部。メロンと同期入社。お調子者で親父ギャグが多い。細身で長身。',
+             en: 'PR department, joined the same year as Melon. The cheerful one, full of dad jokes. Tall and slim.' } },
+  { img: 'assets/staff/staff-ichigo.jpg', color: '#ffb3a9',
+    name:  { jp: 'イチゴガール', en: 'Strawberry Girl' },
+    role:  { jp: '経理部', en: 'Accounting' },
+    quote: { jp: '「数字はまちがえちゃダメだよ」', en: "“Don't get the numbers wrong!”" },
+    back:  { jp: '経理部。おっちょこちょいだが数字には厳しい。領収書の間違いは見逃さない。得意技はスタナーと片海老固め。',
+             en: 'Accounting. A little clumsy, but strict with numbers — a wrong receipt never slips past her. Signature moves: the Stunner and the single-leg Boston crab.' } },
+  { img: 'assets/staff/staff-orange.jpg', color: '#ffc58a',
+    name:  { jp: 'オレンジマスク', en: 'Orange Mask' },
+    role:  { jp: 'メロン課長の部下', en: "Melon's subordinate" },
+    quote: { jp: '「やったー！」', en: '“We did it!”' },
+    back:  { jp: 'メロンの部下。体育会系で天真爛漫。思ったことをすぐ口に出す。',
+             en: "Melon's subordinate. Athletic, innocent, and says whatever he thinks." } },
+  { img: 'assets/staff/staff-cherry.jpg', color: '#e9b9d6',
+    name:  { jp: 'チェリーマスク', en: 'Cherry Mask' },
+    role:  { jp: 'メロン課長の部下・新卒', en: "Melon's subordinate, new grad" },
+    quote: { jp: '「承知！メモもバッチリです」', en: '“Got it! All noted down!”' },
+    back:  { jp: 'メロンの部下。新卒でまじめなメモ魔。ただし字が汚くて、メモは本人しか読めない。',
+             en: "Melon's subordinate, a serious new grad who writes everything down — in handwriting only she can read." } },
+  { img: 'assets/staff/staff-cabbage.jpg', color: '#b4dfb0',
+    name:  { jp: 'ロールキャベツ男子', en: 'Cabbage Roll Guy' },
+    role:  { jp: 'IT部門', en: 'IT' },
+    quote: { jp: '「まあ、悪くない」', en: '“Well, not bad.”' },
+    back:  { jp: 'IT部門。草食系に見えて実は…。眼鏡をクイッと上げるのが癖。',
+             en: 'IT department. Looks mild-mannered, but… His habit is pushing up his glasses.' } }
 ];
 
 /* =====================================================================
    2. サービスの棚（追加・差し替えはここ）
       key は mood.json の services のキーと合わせる
+      新しく公開したサービスは new を true にすると「NEW」バッジが付く
    ===================================================================== */
 const SERVICES = [
-  { key: 'qq',
+  { key: 'qq', new: false,
     url: 'https://goisnoun.github.io/quick-quest/',
     img: 'assets/services/thumb-qq.jpg',
     name: { jp: 'クイッククエスト', en: 'Quick Quest' },
     line: { jp: '1分で楽しむ王道RPGゲーム', en: 'A classic RPG adventure you can finish in one minute.' } },
-  { key: 'chinchiro',
+  { key: 'chinchiro', new: false,
     url: 'https://goisnoun.github.io/dice-battle-v2/',
     img: 'assets/services/thumb-chinchiro.jpg',
     name: { jp: 'チンチロモンスター', en: 'Chinchiro Monster' },
     line: { jp: '本物のサイコロとお椀で遊ぶモンスターバトルゲーム', en: 'A monster battle game played with real dice and a bowl.' } },
-  { key: 'mori',
+  { key: 'mori', new: false,
     url: 'https://goisnoun.github.io/mori-soup/',
     img: 'assets/services/thumb-mori.jpg',
     name: { jp: '森のどうぶつとおいしいスープ', en: 'The Forest Animals and the Delicious Soup' },
@@ -182,7 +209,8 @@ const SERVICES = [
 
 /* =====================================================================
    3. 動画の棚（新着順。新しい動画は先頭に1行足す）
-      公開されたら、その行の先頭の // を外すと表示される
+      公開されたら、その行の先頭の // を外し、一番上へ移すと表示される
+      （「NEW」バッジは、いつも先頭の1件に自動で付く）
    ===================================================================== */
 const VIDEOS = [
   { img: 'assets/videos/thumb-7.jpg', url: 'https://youtube.com/shorts/wbwaaBdw9G0', title: '行くぞー、チロモン召喚！サイコロ3個とお椀で戦う親子ゲーム' },
@@ -205,11 +233,11 @@ const FOOTER_EXTRA = [
    ===================================================================== */
 const COMPANY_MOODS = {
   ikeike: { img: 'assets/header-ikeike.webp', name: { jp: 'イケイケ', en: 'On fire!' },
-            alt: { jp: '元気いっぱいに跳びはねる社員8人', en: 'All eight employees jumping for joy' } },
+            alt: { jp: '元気いっぱいに跳びはねる、覆面フルーツカンパニーの社員8人の集合写真', en: 'All eight employees jumping for joy' } },
   normal: { img: 'assets/header-normal.webp', name: { jp: '普通', en: 'Normal' },
-            alt: { jp: '横一列に並んだ社員8人', en: 'All eight employees standing in a row' } },
+            alt: { jp: '覆面フルーツカンパニーの社員8人の集合写真', en: 'Group photo of the eight Masked Fruit Company employees' } },
   sleep:  { img: 'assets/header-sleep.webp',  name: { jp: '寝ている', en: 'Sleeping' },
-            alt: { jp: '寄りそって寝ている社員8人', en: 'All eight employees asleep, leaning on each other' } }
+            alt: { jp: '寄りそって寝ている、覆面フルーツカンパニーの社員8人の集合写真', en: 'All eight employees asleep, leaning on each other' } }
 };
 const SERVICE_MOODS = {
   banzai:  { img: 'assets/mood/mood-banzai.png',  alt: { jp: '調子：万歳', en: 'Mood: hooray' } },
@@ -239,14 +267,20 @@ function make(tag, className, pair) {
   return el;
 }
 
-function makeImg(src, width, height, className) {
-  const img = make('img', className);
+function makeImg(src, width, height, alt) {
+  const img = make('img');
   img.loading = 'lazy';
   img.width = width;
   img.height = height;
-  img.alt = '';
+  bind(img, alt, 'alt');
   img.src = src;
   return img;
+}
+
+function newBadge() {
+  const el = make('span', 'new');
+  el.textContent = 'NEW';
+  return el;
 }
 
 function addLink(list, url, ...children) {
@@ -296,10 +330,41 @@ function setLang(next) {
 document.querySelectorAll('[data-t]').forEach(el => bind(el, TEXT[el.dataset.t]));
 document.querySelectorAll('[data-t-alt]').forEach(el => bind(el, TEXT[el.dataset.tAlt], 'alt'));
 
+/* 社員証の上の帯（会社名） */
+function idStrip() {
+  const el = make('span', 'id-strip');
+  el.textContent = 'Masked Fruit Company';
+  return el;
+}
+
 TEAM.forEach(p => {
   const li = make('li');
-  li.style.backgroundColor = p.color;
-  li.append(make('h3', '', p.name), make('p', '', p.line));
+  const card = make('button', 'id-card');
+  const front = make('span', 'face front');
+  const back = make('span', 'face back');
+  card.type = 'button';
+  card.style.setProperty('--dept', p.color);
+
+  const text = make('span', 'id-text');
+  text.append(make('span', 'id-role', p.role), make('strong', 'id-name', p.name), make('span', 'id-quote', p.quote));
+  front.append(idStrip(),
+    makeImg(p.img, 480, 480, { jp: p.name.jp + 'の顔写真', en: 'Photo of ' + p.name.en }), text);
+
+  const profile = make('span', 'id-text');
+  profile.append(make('strong', 'id-name', p.name), make('span', 'id-profile', p.back));
+  back.append(idStrip(), profile);
+
+  /* 見えていない面は読み上げの対象から外す */
+  const flip = on => {
+    card.classList.toggle('flipped', on);
+    front.setAttribute('aria-hidden', String(on));
+    back.setAttribute('aria-hidden', String(!on));
+  };
+  card.addEventListener('click', () => flip(!card.classList.contains('flipped')));
+  flip(false);
+
+  card.append(front, back);
+  li.append(card);
   $('team').append(li);
 });
 
@@ -309,14 +374,16 @@ SERVICES.forEach(s => {
   const icon = make('img');
   icon.dataset.service = s.key;
   badge.append(icon);
-  thumb.append(makeImg(s.img, 600, 800), badge);
+  thumb.append(makeImg(s.img, 600, 800, { jp: s.name.jp + 'のサムネイル画像', en: s.name.en + ' thumbnail' }), badge);
+  if (s.new) thumb.append(newBadge());
   addLink($('service-shelf'), s.url, thumb, make('strong', 'card-name', s.name), make('span', 'card-line', s.line));
   addLink($('footer-links'), s.url, make('span', '', s.name));
 });
 
-VIDEOS.forEach(v => {
+VIDEOS.forEach((v, i) => {
   const thumb = make('span', 'thumb');
-  thumb.append(makeImg(v.img, 540, 960));
+  thumb.append(makeImg(v.img, 540, 960, { jp: '動画「' + v.title + '」のサムネイル画像', en: 'Video thumbnail' }));
+  if (i === 0) thumb.append(newBadge());
   const title = make('strong', 'card-name');
   title.lang = 'ja';
   title.textContent = v.title;
