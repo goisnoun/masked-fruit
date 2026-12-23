@@ -151,8 +151,8 @@ h3 { line-height: 1.35; }
 }
 
 /* ---------- 社員証カード（タップで裏返る） ---------- */
-.shelf-team { padding-block: 8px 24px; }
-.shelf-team li { display: grid; width: min(66vw, 250px); perspective: 1000px; }
+.shelf-team { margin-block: -24px -8px; padding-block: 32px; }   /* 回転中に手前へふくらむ分の余白 */
+.shelf-team li { display: grid; width: min(66vw, 250px); }
 .id-card {
   display: grid;
   width: 100%;
@@ -165,11 +165,17 @@ h3 { line-height: 1.35; }
   text-align: center;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  -webkit-perspective: 1000px;
+  perspective: 1000px;
+}
+.id-inner {
+  display: grid;
+  min-width: 0;
   -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
-  transition: transform .5s ease;
+  transition: transform .6s ease-in-out;
 }
-.id-card.flipped { transform: rotateY(180deg); }
+.flipped .id-inner { transform: rotateY(180deg); }
 .face {
   grid-area: 1 / 1;
   display: flex;
@@ -182,9 +188,12 @@ h3 { line-height: 1.35; }
   box-shadow: 0 2px 8px rgb(35 48 28 / .14);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  transition: visibility 0s .3s;   /* 真横を向いた瞬間に表裏を入れ替える（裏面が透けるのを防ぐ） */
 }
 .front { transform: rotateY(0deg); }
-.back { transform: rotateY(180deg); }
+.back { transform: rotateY(180deg); visibility: hidden; }
+.flipped .front { visibility: hidden; }
+.flipped .back { visibility: visible; }
 .id-strip { padding: 8px 8px 9px; background: var(--dept); font-size: 12px; font-weight: 700; line-height: 1.4; }
 .id-strip::before {   /* ストラップを通す穴 */
   content: "";
@@ -198,13 +207,13 @@ h3 { line-height: 1.35; }
 }
 .face img { width: 100%; }
 .id-text { display: flex; flex: 1; flex-direction: column; padding: 14px 14px 18px; }
-.id-role { color: var(--ink-soft); font-size: 13px; line-height: 1.4; }
+.id-role { color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.4; }
 .id-name { font-size: 19px; font-weight: 900; line-height: 1.35; }
 .id-quote { margin-top: 8px; font-size: 14px; line-height: 1.5; text-wrap: balance; }
 .id-profile { margin-top: 12px; font-size: 15px; line-height: 1.75; text-align: left; }
 
 @media (prefers-reduced-motion: reduce) {
-  .id-card { transition: none; }
+  .id-inner, .face { transition: none; }
 }
 
 /* ---------- 予告カード・LINEスタンプ ---------- */

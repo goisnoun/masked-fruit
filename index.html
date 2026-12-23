@@ -12,7 +12,8 @@
 <meta property="og:image" content="https://goisnoun.github.io/masked-fruit/assets/header-normal.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<!-- style.css を直したら ?v= の数字を1つ増やす（古い見た目がブラウザに残るのを防ぐ） -->
+<link rel="stylesheet" href="style.css?v=2">
 
 <!-- Google Analytics (GA4) -->
 <script>
@@ -340,6 +341,7 @@ function idStrip() {
 TEAM.forEach(p => {
   const li = make('li');
   const card = make('button', 'id-card');
+  const inner = make('span', 'id-inner');   // 回転するのはこの要素だけ
   const front = make('span', 'face front');
   const back = make('span', 'face back');
   card.type = 'button';
@@ -360,10 +362,19 @@ TEAM.forEach(p => {
     front.setAttribute('aria-hidden', String(on));
     back.setAttribute('aria-hidden', String(!on));
   };
-  card.addEventListener('click', () => flip(!card.classList.contains('flipped')));
+  /* 指が横に動いたとき・棚が動いたときはスワイプとみなし、裏返さない */
+  let start = null;
+  card.addEventListener('pointerdown', e => { start = { x: e.clientX, y: e.clientY, scroll: $('team').scrollLeft }; });
+  card.addEventListener('click', e => {
+    const swiped = start && e.detail !== 0 &&   // detail 0 はキーボード操作
+      (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10 || Math.abs($('team').scrollLeft - start.scroll) > 4);
+    start = null;
+    if (!swiped) flip(!card.classList.contains('flipped'));
+  });
   flip(false);
 
-  card.append(front, back);
+  inner.append(front, back);
+  card.append(inner);
   li.append(card);
   $('team').append(li);
 });
