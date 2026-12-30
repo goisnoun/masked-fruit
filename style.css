@@ -161,17 +161,19 @@ h3 { line-height: 1.35; }
 }
 .teaser .type { border-bottom-left-radius: 0; }
 
-/* ---------- 動画（スマホでは画面幅いっぱい。ショート動画に合わせた縦長） ---------- */
-.video-player {
-  display: block;
-  width: calc(100% + var(--gutter) * 2);
+/* ---------- 動画（スマホは最新を画面幅いっぱい、その下に2件。広い画面は3件を横並び） ---------- */
+.videos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
   margin: 0 calc(var(--gutter) * -1) 18px;
-  aspect-ratio: 9 / 16;
-  border: 0;
-  background: #000;
 }
+.videos iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; background: #000; }
+.videos iframe:first-child { grid-column: 1 / -1; }
 @media (min-width: 600px) {
-  .video-player { width: 360px; margin-inline: 0; border-radius: 12px; }
+  .videos { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-inline: 0; }
+  .videos iframe { border-radius: 12px; }
+  .videos iframe:first-child { grid-column: auto; }
 }
 
 /* ---------- 社員証カード（タップで裏返る） ---------- */

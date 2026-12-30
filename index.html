@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!-- style.css を直したら ?v= の数字を1つ増やす（古い見た目がブラウザに残るのを防ぐ） -->
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 
 <!-- Google Analytics (GA4) -->
 <script>
@@ -87,8 +87,10 @@
   <section aria-labelledby="h-videos">
     <h2 id="h-videos" data-t="videos"></h2>
     <p class="lead" data-t="videosText"></p>
-    <!-- チャンネルのアップロード済みプレイリスト。新しい動画が自動で先頭に出るので、更新作業は不要 -->
-    <iframe class="video-player" src="https://www.youtube.com/embed/videoseries?list=UUeNYCK5qv6ys0wUkrfXJ7Ng" aria-labelledby="h-videos" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <!-- チャンネルのアップロード済みプレイリスト（最新の1件）。2・3件目は下のスクリプトが自動で足すので、更新作業は不要 -->
+    <div class="videos" id="videos">
+      <iframe id="video-latest" src="https://www.youtube.com/embed/videoseries?list=UUeNYCK5qv6ys0wUkrfXJ7Ng&amp;enablejsapi=1" aria-labelledby="h-videos" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
     <p><a class="button" href="https://youtube.com/channel/UCeNYCK5qv6ys0wUkrfXJ7Ng" data-t="channel"></a></p>
   </section>
 
@@ -387,6 +389,24 @@ SERVICES.forEach(s => {
   addLink($('service-shelf'), s.url, thumb, make('strong', 'card-name', s.name), make('span', 'card-line', s.line));
   addLink($('footer-links'), s.url, make('span', '', s.name));
 });
+
+/* 動画の2・3件目：1件目のプレーヤーからプレイリストの中身を読み取って並べる
+   （読み取れないときは最新の1件だけの表示になる） */
+window.onYouTubeIframeAPIReady = () => {
+  const latest = $('video-latest');
+  new YT.Player(latest, { events: { onReady: e => {
+    if ($('videos').children.length > 1) return;
+    (e.target.getPlaylist() || []).slice(1, 3).forEach(id => {
+      const frame = latest.cloneNode();
+      frame.removeAttribute('id');
+      frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id);
+      $('videos').append(frame);
+    });
+  } } });
+};
+const ytApi = make('script');
+ytApi.src = 'https://www.youtube.com/iframe_api';
+document.head.append(ytApi);
 
 FOOTER_EXTRA.forEach(l => addLink($('footer-links'), l.url, make('span', '', l.name)));
 
