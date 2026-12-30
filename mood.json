@@ -7,6 +7,7 @@
   },
   "services": {
     "qq": { "state": "good" },
+    "moridice": { "state": "good" },
     "chinchiro": { "state": "good" },
     "mori": { "state": "good" }
   },

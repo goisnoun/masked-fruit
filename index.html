@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!-- style.css を直したら ?v= の数字を1つ増やす（古い見た目がブラウザに残るのを防ぐ） -->
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 
 <!-- Google Analytics (GA4) -->
 <script>
@@ -72,9 +72,10 @@
           <span class="type" data-t="chirotaroType"></span>
         </div>
         <div class="teaser-body">
-          <p class="tag" data-t="soon"></p>
+          <p class="tag" data-t="nowOn"></p>
           <h3 data-t="chirotaroName"></h3>
           <p data-t="chirotaroText"></p>
+          <p><a class="button" href="https://goisnoun.github.io/chirotaro/" data-t="play"></a></p>
         </div>
       </article>
       <p class="line-stamp">
@@ -122,10 +123,11 @@ const TEXT = {
   videos:   { jp: '動画',     en: 'Videos' },
   news:     { jp: 'お知らせ', en: 'News' },
 
-  soon:          { jp: '近日公開', en: 'Coming soon' },
+  nowOn:         { jp: '公開中', en: 'Now playing' },
+  play:          { jp: 'あそぶ', en: 'Play' },
   chirotaroName: { jp: 'チロ太郎', en: 'Chirotaro' },
   chirotaroType: { jp: '3人共闘無理ゲー', en: 'Brutal 3-player co-op' },
-  chirotaroText: { jp: 'サイコロの共闘バトル。\n2027年1月1日公開予定', en: 'A co-op dice battle.\nComing January 1, 2027.' },
+  chirotaroText: { jp: 'サイコロの共闘バトル。', en: 'A co-op dice battle.' },
   chirotaroAlt:  { jp: '洞窟で赤鬼に立ち向かうチロ太郎と仲間たち', en: 'Chirotaro and friends facing a red ogre in a cave' },
   lineName:      { jp: 'LINEスタンプ', en: 'LINE Stickers' },
   lineStatus:    { jp: '審査中', en: 'In Review' },
@@ -196,6 +198,12 @@ const TEAM = [
       新しく公開したサービスは new を true にすると「NEW」バッジが付く
    ===================================================================== */
 const SERVICES = [
+  { key: 'moridice', new: true,
+    type: { jp: '2〜4人で対戦', en: '2–4 players' },
+    url: 'https://goisnoun.github.io/chinchiro-mori/',
+    img: 'assets/services/thumb-moridice.jpg',
+    name: { jp: 'チンチロの森', en: 'Chinchiro Forest' },
+    line: { jp: 'サイコロ3個とお椀で遊ぶ、森のチンチロ', en: 'A forest dice game played with three dice and a bowl.' } },
   { key: 'qq', new: false,
     type: { jp: '1人用', en: '1 player' },
     url: 'https://goisnoun.github.io/quick-quest/',
@@ -217,6 +225,7 @@ const SERVICES = [
 
 /* フッターのサービス以外のリンク */
 const FOOTER_EXTRA = [
+  { url: 'https://goisnoun.github.io/chirotaro/', name: { jp: 'チロ太郎', en: 'Chirotaro' } },
   { url: 'https://youtube.com/channel/UCeNYCK5qv6ys0wUkrfXJ7Ng', name: { jp: 'YouTube', en: 'YouTube' } },
   { url: 'https://note.com/melonmask', name: { jp: 'note', en: 'note' } }
 ];

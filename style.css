@@ -263,3 +263,6 @@ footer :focus-visible { outline-color: #fff; }
   .teaser-body { padding: 24px 32px; }
   .line-stamp { justify-self: start; }
 }
+
+/* チロ太郎のカードの「あそぶ」ボタン */
+.teaser .button { margin-top: 14px; }
