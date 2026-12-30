@@ -390,19 +390,28 @@ SERVICES.forEach(s => {
   addLink($('footer-links'), s.url, make('span', '', s.name));
 });
 
-/* 動画の2・3件目：1件目のプレーヤーからプレイリストの中身を読み取って並べる
-   （読み取れないときは最新の1件だけの表示になる） */
+/* 動画の2・3件目：1件目のプレーヤーからプレイリストの中身を読み取って並べる。
+   YouTubeがまれに空のプレイリストを返すので、そのときは1件目を読み込み直す（3回まで） */
 window.onYouTubeIframeAPIReady = () => {
-  const latest = $('video-latest');
-  new YT.Player(latest, { events: { onReady: e => {
+  const blank = $('video-latest').cloneNode();
+  const start = retries => new YT.Player($('video-latest'), { events: { onReady: e => {
+    const ids = e.target.getPlaylist() || [];
+    if (!ids.length && retries > 0) {
+      setTimeout(() => {
+        $('video-latest').replaceWith(blank.cloneNode());
+        start(retries - 1);
+      }, 1000);
+      return;
+    }
     if ($('videos').children.length > 1) return;
-    (e.target.getPlaylist() || []).slice(1, 3).forEach(id => {
-      const frame = latest.cloneNode();
+    ids.slice(1, 3).forEach(id => {
+      const frame = blank.cloneNode();
       frame.removeAttribute('id');
       frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id);
       $('videos').append(frame);
     });
   } } });
+  start(3);
 };
 const ytApi = make('script');
 ytApi.src = 'https://www.youtube.com/iframe_api';
