@@ -97,7 +97,7 @@ h3 { line-height: 1.35; }
   font-weight: 700;
 }
 
-/* ---------- 横スクロールの棚（社員紹介・サービス・動画で共通） ---------- */
+/* ---------- 横スクロールの棚（社員紹介・サービスで共通） ---------- */
 .shelf {
   display: flex;
   gap: 16px;
@@ -109,14 +109,12 @@ h3 { line-height: 1.35; }
   -webkit-overflow-scrolling: touch;
 }
 .shelf li { flex: 0 0 auto; width: min(62vw, 270px); scroll-snap-align: start; }
-.shelf-videos li { width: min(54vw, 230px); }
 .shelf a { display: block; text-decoration: none; }
 .shelf a:hover .card-name { text-decoration: underline; }
 
 .thumb { position: relative; display: block; }
 .thumb > img { width: 100%; border-radius: 12px; object-fit: cover; }
 .shelf-services .thumb > img { aspect-ratio: 3 / 4; border: 1px solid rgb(35 48 28 / .12); }
-.shelf-videos .thumb > img { aspect-ratio: 9 / 16; }
 
 .badge {
   position: absolute;
@@ -162,6 +160,19 @@ h3 { line-height: 1.35; }
   line-height: 1.5;
 }
 .teaser .type { border-bottom-left-radius: 0; }
+
+/* ---------- 動画（スマホでは画面幅いっぱい。ショート動画に合わせた縦長） ---------- */
+.video-player {
+  display: block;
+  width: calc(100% + var(--gutter) * 2);
+  margin: 0 calc(var(--gutter) * -1) 18px;
+  aspect-ratio: 9 / 16;
+  border: 0;
+  background: #000;
+}
+@media (min-width: 600px) {
+  .video-player { width: 360px; margin-inline: 0; border-radius: 12px; }
+}
 
 /* ---------- 社員証カード（タップで裏返る） ---------- */
 .shelf-team { margin-block: -24px -8px; padding-block: 32px; }   /* 回転中に手前へふくらむ分の余白 */

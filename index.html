@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!-- style.css を直したら ?v= の数字を1つ増やす（古い見た目がブラウザに残るのを防ぐ） -->
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 
 <!-- Google Analytics (GA4) -->
 <script>
@@ -87,7 +87,8 @@
   <section aria-labelledby="h-videos">
     <h2 id="h-videos" data-t="videos"></h2>
     <p class="lead" data-t="videosText"></p>
-    <ul class="shelf shelf-videos" id="video-shelf"></ul>
+    <!-- チャンネルのアップロード済みプレイリスト。新しい動画が自動で先頭に出るので、更新作業は不要 -->
+    <iframe class="video-player" src="https://www.youtube.com/embed/videoseries?list=UUeNYCK5qv6ys0wUkrfXJ7Ng" aria-labelledby="h-videos" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     <p><a class="button" href="https://youtube.com/channel/UCeNYCK5qv6ys0wUkrfXJ7Ng" data-t="channel"></a></p>
   </section>
 
@@ -212,22 +213,6 @@ const SERVICES = [
     line: { jp: '男爵と金色のスープの絵本', en: 'A picture book about a baron and his golden soup.' } }
 ];
 
-/* =====================================================================
-   3. 動画の棚（新着順。新しい動画は先頭に1行足す）
-      公開されたら、その行の先頭の // を外し、一番上へ移すと表示される
-      （「NEW」バッジは、いつも先頭の1件に自動で付く）
-   ===================================================================== */
-const VIDEOS = [
-  { img: 'assets/videos/thumb-6.jpg', url: 'https://youtube.com/shorts/7T_UcKZcCXI', title: '社員8人そろったら、会社がステージになった' },
-  { img: 'assets/videos/thumb-8.jpg', url: 'https://youtube.com/shorts/aqB8YY1jolw', title: '1分で冒険できるRPGを、AIと一緒に復活させました【クイッククエスト】' },
-  { img: 'assets/videos/thumb-7.jpg', url: 'https://youtube.com/shorts/wbwaaBdw9G0', title: '行くぞー、チロモン召喚！サイコロ3個とお椀で戦う親子ゲーム' },
-  // { img: 'assets/videos/thumb-1.jpg', url: 'https://youtube.com/shorts/f_iJGv5JWmk', title: '領収書の数字を間違えると、経理に片海老固めされる' },
-  // { img: 'assets/videos/thumb-2.jpg', url: 'https://youtube.com/shorts/jBE82sBsdDU', title: '領収書の数字を間違えると、経理にスタナーされる' },
-  // { img: 'assets/videos/thumb-3.jpg', url: 'https://youtube.com/shorts/WLqyCYTPoD4', title: '広報のマドンナにバックドロップされる課長' },
-  // { img: 'assets/videos/thumb-4.jpg', url: 'https://youtube.com/shorts/tg7Y_wir-fQ', title: '社長は怒らない。器がでかいので' },
-  // { img: 'assets/videos/thumb-5.jpg', url: 'https://youtube.com/shorts/Im5d4ggJnxE', title: '社長室でフライングボディアタックを決める課長' },
-];
-
 /* フッターのサービス以外のリンク */
 const FOOTER_EXTRA = [
   { url: 'https://youtube.com/channel/UCeNYCK5qv6ys0wUkrfXJ7Ng', name: { jp: 'YouTube', en: 'YouTube' } },
@@ -235,7 +220,7 @@ const FOOTER_EXTRA = [
 ];
 
 /* =====================================================================
-   4. 調子の対応表（ふだんの更新は mood.json だけでOK）
+   3. 調子の対応表（ふだんの更新は mood.json だけでOK）
    ===================================================================== */
 const COMPANY_MOODS = {
   ikeike: { img: 'assets/header-ikeike.webp', name: { jp: 'イケイケ', en: 'On fire!' },
@@ -401,16 +386,6 @@ SERVICES.forEach(s => {
   if (s.new) thumb.append(newBadge());
   addLink($('service-shelf'), s.url, thumb, make('strong', 'card-name', s.name), make('span', 'card-line', s.line));
   addLink($('footer-links'), s.url, make('span', '', s.name));
-});
-
-VIDEOS.forEach((v, i) => {
-  const thumb = make('span', 'thumb');
-  thumb.append(makeImg(v.img, 540, 960, { jp: '動画「' + v.title + '」のサムネイル画像', en: 'Video thumbnail' }));
-  if (i === 0) thumb.append(newBadge());
-  const title = make('strong', 'card-name');
-  title.lang = 'ja';
-  title.textContent = v.title;
-  addLink($('video-shelf'), v.url, thumb, title);
 });
 
 FOOTER_EXTRA.forEach(l => addLink($('footer-links'), l.url, make('span', '', l.name)));
