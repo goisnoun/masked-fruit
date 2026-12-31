@@ -248,11 +248,8 @@ h3 { line-height: 1.35; }
 .line-text { display: grid; justify-items: start; gap: 4px; }
 .line-text strong { font-size: 18px; }
 
-/* ---------- 課長のつぶやき（X） ---------- */
-.posts { display: grid; gap: 12px; margin-bottom: 16px; }
-.posts > div { min-width: 0; }
-.posts .twitter-tweet { margin: 0 !important; }
-.note-lead { margin-top: 32px; }
+/* ボタンを横に並べる */
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* 動画の一覧を読むためだけのプレーヤー（画面の外） */
 .yt-probe { position: fixed; left: -400px; top: 0; width: 200px; height: 200px; }
@@ -265,6 +262,5 @@ footer a { display: inline-block; padding: 8px 0; }
 footer :focus-visible { outline-color: #fff; }
 
 @media (min-width: 760px) {
-  .posts { grid-template-columns: repeat(3, 1fr); align-items: start; }
   .line-stamp { justify-self: start; }
 }

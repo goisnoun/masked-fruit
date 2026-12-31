@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!-- style.css を直したら ?v= の数字を1つ増やす（古い見た目がブラウザに残るのを防ぐ） -->
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 
 <!-- Google Analytics (GA4) -->
 <script>
@@ -86,10 +86,8 @@
 
   <section class="band" aria-labelledby="h-news">
     <h2 id="h-news" data-t="news"></h2>
-    <div class="posts" id="posts"></div>
-    <p><a class="button" href="https://x.com/gogomelonmask" data-t="xLink"></a></p>
-    <p class="lead note-lead" data-t="noteText"></p>
-    <p><a class="button" href="https://note.com/melonmask" data-t="noteLink"></a></p>
+    <p class="lead" data-t="noteText"></p>
+    <p class="buttons"><a class="button" href="https://note.com/melonmask" data-t="noteLink"></a> <a class="button" href="https://x.com/gogomelonmask" data-t="xLink"></a></p>
   </section>
 </main>
 
@@ -121,7 +119,7 @@ const TEXT = {
   servicesText: { jp: '100均アイテム✖️スマホ。親子で遊べる無料ブラウザゲームなどを提供しています。', en: '100-yen-shop classics × smartphone! Free browser games for families' },
   videosText:   { jp: '着ぐるみ社員の仕事プロレスやダンス、サービスをご紹介します。', en: 'Our mascot staff at work — wrestling, dancing, and service introductions' },
   channel:     { jp: 'YouTubeチャンネルを見る', en: 'Visit our YouTube channel' },
-  xLink:       { jp: 'Xでもっと見る', en: 'More on X' },
+  xLink:       { jp: 'Xを見る', en: 'See X' },
   noteText:    { jp: '開発の話や舞台裏を、noteに書いています。', en: 'Development stories and behind-the-scenes notes (in Japanese).' },
   noteLink:    { jp: 'noteを読む', en: 'Read on note' }
 };
@@ -222,9 +220,6 @@ const FOOTER_EXTRA = [
   { url: 'https://x.com/gogomelonmask', name: { jp: 'X', en: 'X' } },
   { url: 'https://note.com/melonmask', name: { jp: 'note', en: 'note' } }
 ];
-
-/* 課長のつぶやきに出すXの投稿（新しい順）。投稿URLの最後の数字を書く。自動では増えない */
-const X_POSTS = ['2138418980406833606', '2138050098139676777', '2137915453720932729'];
 
 /* 動画欄に最初に出す3本。ふだんは最新の3本に自動で入れ替わる（YouTubeから一覧が取れないときだけ、このまま） */
 const VIDEOS = ['WLqyCYTPoD4', 'hgpLuBcFBzU', 'Im5d4ggJnxE'];
@@ -433,24 +428,6 @@ window.onYouTubeIframeAPIReady = () => {
 const ytApi = make('script');
 ytApi.src = 'https://www.youtube.com/iframe_api';
 document.head.append(ytApi);
-
-/* Xの投稿：公式の埋め込み。読み込めないときは投稿へのリンクが残る */
-X_POSTS.forEach(id => {
-  const post = make('blockquote', 'twitter-tweet');
-  post.dataset.lang = 'ja';
-  post.dataset.dnt = 'true';
-  post.dataset.cards = 'hidden';
-  const a = make('a');
-  a.href = 'https://twitter.com/gogomelonmask/status/' + id;
-  a.textContent = 'Xの投稿を見る';
-  post.append(a);
-  const box = make('div');
-  box.append(post);
-  $('posts').append(box);
-});
-const xApi = make('script');
-xApi.src = 'https://platform.twitter.com/widgets.js';
-document.head.append(xApi);
 
 FOOTER_EXTRA.forEach(l => addLink($('footer-links'), l.url, make('span', '', l.name)));
 
