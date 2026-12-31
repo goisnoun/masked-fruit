@@ -159,7 +159,6 @@ h3 { line-height: 1.35; }
   font-weight: 800;
   line-height: 1.5;
 }
-.teaser .type { border-bottom-left-radius: 0; }
 
 /* ---------- 動画（スマホは最新を画面幅いっぱい、その下に2件。広い画面は3件を横並び） ---------- */
 .videos {
@@ -242,15 +241,22 @@ h3 { line-height: 1.35; }
   .id-inner, .face { transition: none; }
 }
 
-/* ---------- 予告カード・LINEスタンプ ---------- */
+/* ---------- LINEスタンプ ---------- */
 .extras { display: grid; gap: 16px; margin-top: 20px; }
-.teaser { overflow: hidden; border-radius: 12px; background: #2a1c14; color: #fff; }
-.teaser img { width: 100%; }
-.teaser-img { position: relative; }
-.teaser-body { padding: 16px 18px 20px; }
-.teaser-body p { white-space: pre-line; }
-.teaser h3 { margin-top: 8px; font-size: 24px; font-weight: 900; }
-.line-stamp { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px; background: #fff; }
+.line-stamp { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 12px; background: #fff; color: inherit; text-decoration: none; }
+.line-stamp img { flex: none; width: 96px; height: 96px; }
+.line-text { display: grid; justify-items: start; gap: 4px; }
+.line-text strong { font-size: 18px; }
+
+/* ---------- 課長のつぶやき（X） ---------- */
+.posts { display: grid; gap: 12px; margin-bottom: 16px; }
+.posts > div { min-width: 0; }
+.posts .twitter-tweet { margin: 0 !important; }
+.note-lead { margin-top: 32px; }
+
+/* 動画の一覧を読むためだけのプレーヤー（画面の外） */
+.yt-probe { position: fixed; left: -400px; top: 0; width: 200px; height: 200px; }
+.yt-probe iframe { width: 200px; height: 200px; border: 0; }
 
 /* ---------- フッター ---------- */
 footer { padding: 36px var(--gutter) 44px; background: var(--ink); color: #fff; }
@@ -259,10 +265,6 @@ footer a { display: inline-block; padding: 8px 0; }
 footer :focus-visible { outline-color: #fff; }
 
 @media (min-width: 760px) {
-  .teaser { display: grid; grid-template-columns: 3fr 2fr; align-items: center; }
-  .teaser-body { padding: 24px 32px; }
+  .posts { grid-template-columns: repeat(3, 1fr); align-items: start; }
   .line-stamp { justify-self: start; }
 }
-
-/* チロ太郎のカードの「あそぶ」ボタン */
-.teaser .button { margin-top: 14px; }

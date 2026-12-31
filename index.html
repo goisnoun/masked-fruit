@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <!-- style.css を直したら ?v= の数字を1つ増やす（古い見た目がブラウザに残るのを防ぐ） -->
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 
 <!-- Google Analytics (GA4) -->
 <script>
@@ -66,38 +66,29 @@
     <ul class="shelf shelf-services" id="service-shelf"></ul>
 
     <div class="extras">
-      <article class="teaser">
-        <div class="teaser-img">
-          <img src="assets/chirotaro-teaser.png" width="1600" height="900" loading="lazy" alt="" data-t-alt="chirotaroAlt">
-          <span class="type" data-t="chirotaroType"></span>
-        </div>
-        <div class="teaser-body">
-          <p class="tag" data-t="nowOn"></p>
-          <h3 data-t="chirotaroName"></h3>
-          <p data-t="chirotaroText"></p>
-          <p><a class="button" href="https://goisnoun.github.io/chirotaro/" data-t="play"></a></p>
-        </div>
-      </article>
-      <p class="line-stamp">
-        <strong data-t="lineName"></strong>
-        <span class="tag" data-t="lineStatus"></span>
-      </p>
+      <a class="line-stamp" href="https://line.me/S/sticker/39099693">
+        <img src="assets/line-stamp.png" width="240" height="240" loading="lazy" alt="">
+        <span class="line-text">
+          <span class="tag" data-t="lineStatus"></span>
+          <strong data-t="lineName"></strong>
+          <span data-t="lineText"></span>
+        </span>
+      </a>
     </div>
   </section>
 
   <section aria-labelledby="h-videos">
     <h2 id="h-videos" data-t="videos"></h2>
     <p class="lead" data-t="videosText"></p>
-    <!-- チャンネルのアップロード済みプレイリスト（最新の1件）。2・3件目は下のスクリプトが自動で足すので、更新作業は不要 -->
-    <div class="videos" id="videos">
-      <iframe id="video-latest" src="https://www.youtube.com/embed/videoseries?list=UUeNYCK5qv6ys0wUkrfXJ7Ng&amp;enablejsapi=1" aria-labelledby="h-videos" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-    </div>
+    <div class="videos" id="videos"></div>
     <p><a class="button" href="https://youtube.com/channel/UCeNYCK5qv6ys0wUkrfXJ7Ng" data-t="channel"></a></p>
   </section>
 
   <section class="band" aria-labelledby="h-news">
     <h2 id="h-news" data-t="news"></h2>
-    <p class="lead" data-t="noteText"></p>
+    <div class="posts" id="posts"></div>
+    <p><a class="button" href="https://x.com/gogomelonmask" data-t="xLink"></a></p>
+    <p class="lead note-lead" data-t="noteText"></p>
     <p><a class="button" href="https://note.com/melonmask" data-t="noteLink"></a></p>
   </section>
 </main>
@@ -121,20 +112,16 @@ const TEXT = {
   teamHint: { jp: '社員証をタップすると、裏返ります。', en: 'Tap an ID card to flip it and read the profile.' },
   services: { jp: 'サービス', en: 'Games & Stories' },
   videos:   { jp: '動画',     en: 'Videos' },
-  news:     { jp: 'お知らせ', en: 'News' },
+  news:     { jp: '課長のつぶやき（お知らせ）', en: "The Manager's Posts (News)" },
 
-  nowOn:         { jp: '公開中', en: 'Now playing' },
-  play:          { jp: 'あそぶ', en: 'Play' },
-  chirotaroName: { jp: 'チロ太郎', en: 'Chirotaro' },
-  chirotaroType: { jp: '3人共闘無理ゲー', en: 'Brutal 3-player co-op' },
-  chirotaroText: { jp: 'サイコロの共闘バトル。', en: 'A co-op dice battle.' },
-  chirotaroAlt:  { jp: '洞窟で赤鬼に立ち向かうチロ太郎と仲間たち', en: 'Chirotaro and friends facing a red ogre in a cave' },
   lineName:      { jp: 'LINEスタンプ', en: 'LINE Stickers' },
-  lineStatus:    { jp: '審査中', en: 'In Review' },
+  lineStatus:    { jp: '発売中', en: 'Now available' },
+  lineText:      { jp: '社員8人が、毎日の挨拶と返事をお手伝いします。', en: 'Our eight employees help with your everyday greetings and replies.' },
 
   servicesText: { jp: '100均アイテム✖️スマホ。親子で遊べる無料ブラウザゲームなどを提供しています。', en: '100-yen-shop classics × smartphone! Free browser games for families' },
   videosText:   { jp: '着ぐるみ社員の仕事プロレスやダンス、サービスをご紹介します。', en: 'Our mascot staff at work — wrestling, dancing, and service introductions' },
   channel:     { jp: 'YouTubeチャンネルを見る', en: 'Visit our YouTube channel' },
+  xLink:       { jp: 'Xでもっと見る', en: 'More on X' },
   noteText:    { jp: '開発の話や舞台裏を、noteに書いています。', en: 'Development stories and behind-the-scenes notes (in Japanese).' },
   noteLink:    { jp: 'noteを読む', en: 'Read on note' }
 };
@@ -194,10 +181,16 @@ const TEAM = [
 /* =====================================================================
    2. サービスの棚（追加・差し替えはここ）
       key は mood.json の services のキーと合わせる
-      type はゲームのタイプのマーク（書かなければ付かない。チロ太郎の分は TEXT の chirotaroType）
+      type はゲームのタイプのマーク（書かなければ付かない）
       新しく公開したサービスは new を true にすると「NEW」バッジが付く
    ===================================================================== */
 const SERVICES = [
+  { key: 'chirotaro', new: true,
+    type: { jp: '3人共闘無理ゲー', en: 'Brutal 3-player co-op' },
+    url: 'https://goisnoun.github.io/chirotaro/',
+    img: 'assets/services/thumb-chirotaro.jpg',
+    name: { jp: 'チロ太郎', en: 'Chirotaro' },
+    line: { jp: 'サイコロの共闘バトル', en: 'A co-op dice battle.' } },
   { key: 'moridice', new: true,
     type: { jp: '2〜4人で対戦', en: '2–4 players' },
     url: 'https://goisnoun.github.io/chinchiro-mori/',
@@ -225,10 +218,16 @@ const SERVICES = [
 
 /* フッターのサービス以外のリンク */
 const FOOTER_EXTRA = [
-  { url: 'https://goisnoun.github.io/chirotaro/', name: { jp: 'チロ太郎', en: 'Chirotaro' } },
   { url: 'https://youtube.com/channel/UCeNYCK5qv6ys0wUkrfXJ7Ng', name: { jp: 'YouTube', en: 'YouTube' } },
+  { url: 'https://x.com/gogomelonmask', name: { jp: 'X', en: 'X' } },
   { url: 'https://note.com/melonmask', name: { jp: 'note', en: 'note' } }
 ];
+
+/* 課長のつぶやきに出すXの投稿（新しい順）。投稿URLの最後の数字を書く。自動では増えない */
+const X_POSTS = ['2138418980406833606', '2138050098139676777', '2137915453720932729'];
+
+/* 動画欄に最初に出す3本。ふだんは最新の3本に自動で入れ替わる（YouTubeから一覧が取れないときだけ、このまま） */
+const VIDEOS = ['WLqyCYTPoD4', 'hgpLuBcFBzU', 'Im5d4ggJnxE'];
 
 /* =====================================================================
    3. 調子の対応表（ふだんの更新は mood.json だけでOK）
@@ -399,32 +398,59 @@ SERVICES.forEach(s => {
   addLink($('footer-links'), s.url, make('span', '', s.name));
 });
 
-/* 動画の2・3件目：1件目のプレーヤーからプレイリストの中身を読み取って並べる。
-   YouTubeがまれに空のプレイリストを返すので、そのときは1件目を読み込み直す（3回まで） */
+/* 動画：まず VIDEOS の3本を出し、画面の外で読んだアップロード済みプレイリストに合わせて最新の3本へ入れ替える。
+   YouTubeがまれに空のプレイリストを返すので、そのときは読み込み直す（3回まで）。空のままでもエラー画面は見えない */
+function ytFrame(path) {
+  const f = make('iframe');
+  f.src = 'https://www.youtube.com/embed/' + path;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.allowFullscreen = true;
+  f.setAttribute('aria-labelledby', 'h-videos');
+  return f;
+}
+let shown = VIDEOS;
+$('videos').append(...VIDEOS.map(ytFrame));
 window.onYouTubeIframeAPIReady = () => {
-  const blank = $('video-latest').cloneNode();
-  const start = retries => new YT.Player($('video-latest'), { events: { onReady: e => {
-    const ids = e.target.getPlaylist() || [];
-    if (!ids.length && retries > 0) {
-      setTimeout(() => {
-        $('video-latest').replaceWith(blank.cloneNode());
-        start(retries - 1);
-      }, 1000);
-      return;
-    }
-    if ($('videos').children.length > 1) return;
-    ids.slice(1, 3).forEach(id => {
-      const frame = blank.cloneNode();
-      frame.removeAttribute('id');
-      frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id);
-      $('videos').append(frame);
-    });
-  } } });
-  start(3);
+  const read = retries => {
+    const box = make('div', 'yt-probe');
+    const frame = ytFrame('videoseries?list=UUeNYCK5qv6ys0wUkrfXJ7Ng&enablejsapi=1');
+    frame.tabIndex = -1;
+    box.setAttribute('aria-hidden', 'true');
+    box.append(frame);
+    document.body.append(box);
+    new YT.Player(frame, { events: { onReady: e => {
+      const ids = (e.target.getPlaylist() || []).slice(0, 3);
+      box.remove();
+      if (!ids.length) { if (retries > 0) setTimeout(() => read(retries - 1), 1000); return; }
+      if (ids.join() === shown.join()) return;
+      shown = ids;
+      $('videos').replaceChildren(...ids.map(ytFrame));
+    } } });
+  };
+  read(3);
 };
 const ytApi = make('script');
 ytApi.src = 'https://www.youtube.com/iframe_api';
 document.head.append(ytApi);
+
+/* Xの投稿：公式の埋め込み。読み込めないときは投稿へのリンクが残る */
+X_POSTS.forEach(id => {
+  const post = make('blockquote', 'twitter-tweet');
+  post.dataset.lang = 'ja';
+  post.dataset.dnt = 'true';
+  post.dataset.cards = 'hidden';
+  const a = make('a');
+  a.href = 'https://twitter.com/gogomelonmask/status/' + id;
+  a.textContent = 'Xの投稿を見る';
+  post.append(a);
+  const box = make('div');
+  box.append(post);
+  $('posts').append(box);
+});
+const xApi = make('script');
+xApi.src = 'https://platform.twitter.com/widgets.js';
+document.head.append(xApi);
 
 FOOTER_EXTRA.forEach(l => addLink($('footer-links'), l.url, make('span', '', l.name)));
 
